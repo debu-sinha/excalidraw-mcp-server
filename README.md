@@ -1,6 +1,6 @@
 # excalidraw-mcp-server
 
-The only Excalidraw MCP server with security hardening, inline diagram rendering, and real-time canvas sync.
+Draw and edit Excalidraw diagrams from an MCP client. Clients that support MCP Apps can display the diagram inline.
 
 [![CI](https://github.com/debu-sinha/excalidraw-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/debu-sinha/excalidraw-mcp-server/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/excalidraw-mcp-server)](https://www.npmjs.com/package/excalidraw-mcp-server)
@@ -12,19 +12,11 @@ The only Excalidraw MCP server with security hardening, inline diagram rendering
   <img src="docs/demo.gif" alt="Demo: architecture diagram being drawn element-by-element in real-time through WebSocket sync" width="720" />
 </p>
 
-## What it does
+## Standalone and connected modes
 
-Ask your AI to draw a diagram, and it appears right inside the chat. The MCP server gives Claude Desktop, ChatGPT, VS Code, and Cursor a full set of drawing tools backed by the Excalidraw format -- with API authentication, rate limiting, and input validation on every operation.
+By default, the MCP server looks for a running canvas server at startup. If it cannot reach one, it keeps diagram elements in memory for the session.
 
-v2.0 adds **MCP Apps support**: diagrams stream inline as interactive SVG widgets with draw-on animations, and you can export any diagram to excalidraw.com with one click.
-
-## Two modes, zero config
-
-**Standalone mode** (default) -- just install and go. The server runs with an in-process element store. No canvas server, no API keys, no setup. Your MCP client calls the tools, and diagrams render inline.
-
-**Connected mode** -- start the optional canvas server for real-time browser sync. Multiple clients can collaborate on the same canvas through authenticated WebSocket connections. File persistence keeps state across restarts.
-
-The server auto-detects which mode to use: if a canvas server is reachable, it connects to it. Otherwise it falls back to standalone.
+Start the optional canvas server to see edits in a browser or share a canvas across clients. Enable file persistence to keep drawings across restarts.
 
 ## Architecture
 
